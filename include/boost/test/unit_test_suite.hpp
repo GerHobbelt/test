@@ -375,7 +375,7 @@ BOOST_TEST_APPEND_UNIQUE_ID( BOOST_JOIN( test_name, _registrar ) ) BOOST_ATTRIBU
 // **************                BOOST_TEST_MAIN               ************** //
 // ************************************************************************** //
 
-#if defined(BOOST_TEST_MAIN)
+#if defined(BOOST_TEST_MAIN) && !defined(BOOST_TEST_NO_MAIN)
 
 // initializing the master test suite name from the user defined macros
 // this function should be seen exactly once.
