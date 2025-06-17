@@ -153,7 +153,7 @@ public:
 
     // input processing method
     int
-    parse( int argc, char** argv, runtime::arguments_store& res )
+    parse( int argc, const char** argv, runtime::arguments_store& res )
     {
         // save program name for help message
         m_program_name = argv[0];

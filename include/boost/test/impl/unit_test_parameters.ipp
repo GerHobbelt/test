@@ -654,7 +654,7 @@ static rt::parameters_store s_parameters_store;
 } // local namespace
 
 void
-init( int& argc, char** argv )
+init( int& argc, const char** argv )
 {
     shared_ptr<rt::cla::parser> parser;
 

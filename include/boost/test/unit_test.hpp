@@ -44,7 +44,7 @@
 
 namespace boost { namespace unit_test {
 
-int BOOST_TEST_DECL unit_test_main( init_unit_test_func init_func, int argc, char* argv[] );
+int BOOST_TEST_DECL unit_test_main( init_unit_test_func init_func, int argc, const char** argv );
 
 }
 

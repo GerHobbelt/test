@@ -224,8 +224,8 @@ private:
   
 public:
     // Data members
-    int      argc;
-    char**   argv;
+    int            argc;
+    const char**   argv;
   
     friend BOOST_TEST_DECL master_test_suite_t& boost::unit_test::framework::master_test_suite();
 };

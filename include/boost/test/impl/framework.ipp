@@ -1160,7 +1160,7 @@ setup_loggers()
 // ************************************************************************** //
 
 void
-init( init_unit_test_func init_func, int argc, char* argv[] )
+init( init_unit_test_func init_func, int argc, const char** argv )
 {
     using namespace impl;
 

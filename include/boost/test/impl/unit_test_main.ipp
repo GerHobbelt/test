@@ -196,7 +196,7 @@ struct framework_shutdown_helper {
 
 
 int BOOST_TEST_DECL
-unit_test_main( init_unit_test_func init_func, int argc, char* argv[] )
+unit_test_main( init_unit_test_func init_func, int argc, const char** argv )
 {
     int result_code = 0;
 
@@ -289,8 +289,9 @@ unit_test_main( init_unit_test_func init_func, int argc, char* argv[] )
 // **************        main function for tests using lib     ************** //
 // ************************************************************************** //
 
-int BOOST_TEST_CALL_DECL
-main( int argc, char* argv[] )
+extern "C"
+int
+main( int argc, const char** argv )
 {
     // prototype for user's unit test init function
 #ifdef BOOST_TEST_ALTERNATIVE_INIT_API
@@ -298,7 +299,7 @@ main( int argc, char* argv[] )
 
     boost::unit_test::init_unit_test_func init_func = &init_unit_test;
 #else
-    extern ::boost::unit_test::test_suite* init_unit_test_suite( int argc, char* argv[] );
+    extern ::boost::unit_test::test_suite* init_unit_test_suite( int argc, const char** argv );
 
     boost::unit_test::init_unit_test_func init_func = &init_unit_test_suite;
 #endif

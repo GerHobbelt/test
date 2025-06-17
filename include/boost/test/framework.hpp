@@ -40,7 +40,7 @@ namespace unit_test {
 #ifdef BOOST_TEST_ALTERNATIVE_INIT_API
 typedef bool        (*init_unit_test_func)();
 #else
-typedef test_suite* (*init_unit_test_func)( int, char* [] );
+typedef test_suite* (*init_unit_test_func)( int argc, const char** argv );
 #endif
 
 // ************************************************************************** //
@@ -59,7 +59,7 @@ namespace framework {
 /// @param[in] init_func test module initialization routine
 /// @param[in] argc command line arguments collection
 /// @param[in] argv command line arguments collection
-BOOST_TEST_DECL void                init( init_unit_test_func init_func, int argc, char* argv[] );
+BOOST_TEST_DECL void                init( init_unit_test_func init_func, int argc, const char** argv );
 
 /// This function applies all the decorators and figures out default run status. This argument facilitates an
 /// ability of the test cases to prepare some other test units (primarily used internally for self testing).

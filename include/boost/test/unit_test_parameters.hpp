@@ -68,7 +68,7 @@ BOOST_TEST_DECL extern std::string btrt_help;
 BOOST_TEST_DECL extern std::string btrt_usage;
 BOOST_TEST_DECL extern std::string btrt_version;
 
-BOOST_TEST_DECL void init( int& argc, char** argv );
+BOOST_TEST_DECL void init( int& argc, const char** argv );
 
 // ************************************************************************** //
 // **************              runtime_param::get              ************** //
