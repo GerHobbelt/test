@@ -37,7 +37,7 @@ typedef HINSTANCE handle;
 inline handle
 open( std::string const& file_name )
 {
-    return LoadLibrary( file_name.c_str() );
+    return LoadLibraryA( file_name.c_str() );
 }
 
 //_________________________________________________________________//
@@ -63,13 +63,13 @@ close( handle h )
 inline std::string
 error()
 {
-    LPTSTR msg = NULL;
+    LPSTR msg = NULL;
 
-    FormatMessage( FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM,
+    FormatMessageA( FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM,
                    NULL,
                    GetLastError(),
                    MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT),
-                   (LPTSTR)&msg,
+                   (LPSTR)&msg,
                    0, NULL );
 
     std::string res( msg );
@@ -165,7 +165,8 @@ bool load_test_lib()
 
 //____________________________________________________________________________//
 
-int main( int argc, char* argv[] )
+extern "C"
+int main( int argc, const char** argv )
 {
     try {
 
