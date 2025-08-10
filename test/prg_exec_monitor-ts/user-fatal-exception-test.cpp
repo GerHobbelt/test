@@ -15,7 +15,7 @@
 
 #include <cassert>
 
-int cpp_main( int, char *[] )  // note the name
+int cpp_main(int, const char**)  // note the name
 {
 #if NDEBUG
 #pragma message("assert check turned off under NDEBUG")

@@ -28,8 +28,7 @@
 
 #include <boost/test/included/prg_exec_monitor.hpp>
 
-int
-cpp_main( int argc, char *[] )  // note the name
+int cpp_main(int, const char**)  // note the name
 {
     if( argc > 0 ) // to prevent the unreachable return warning
         throw "Test error by throwing C-style string exception";

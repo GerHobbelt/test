@@ -290,8 +290,7 @@ unit_test_main( init_unit_test_func init_func, int argc, const char** argv )
 // ************************************************************************** //
 
 extern "C"
-int
-main( int argc, const char** argv )
+int main( int argc, const char** argv )
 {
     // prototype for user's unit test init function
 #ifdef BOOST_TEST_ALTERNATIVE_INIT_API

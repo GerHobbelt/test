@@ -13,7 +13,7 @@
 // ***************************************************************************
 #include <stdexcept>
 
-int cpp_main( int, char* [] )  // note the name
+int cpp_main(int, const char**)  // note the name
 {
     return -1;
 }

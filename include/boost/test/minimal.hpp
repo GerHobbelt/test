@@ -12,7 +12,7 @@
 /// @code
 /// #include <boost/test/minimal.hpp>
 ///
-/// int test_main( int, char *[] )
+/// int test_main( int, const char ** )
 /// {
 ///   ...
 /// }
@@ -73,7 +73,7 @@ BOOST_PRAGMA_MESSAGE( "Boost.Test minimal is deprecated. Please convert to the h
 
 //____________________________________________________________________________//
 
-int test_main( int argc, char* argv[] );  // prototype for users test_main()
+int test_main( int argc, const char** argv );  // prototype for users test_main()
 
 namespace boost {
 namespace minimal_test {
@@ -110,7 +110,7 @@ report_critical_error( const char* msg, const char* file, int line, const_string
 class caller {
 public:
     // constructor
-    caller( int argc, char** argv )
+    caller( int argc, const char** argv )
     : m_argc( argc ), m_argv( argv ) {}
 
     // execution monitor hook implementation
@@ -118,8 +118,8 @@ public:
 
 private:
     // Data members
-    int         m_argc;
-    char**      m_argv;
+    int          m_argc;
+    const char** m_argv;
 }; // monitor
 
 } // namespace minimal_test
@@ -127,7 +127,8 @@ private:
 
 //____________________________________________________________________________//
 
-int BOOST_TEST_CALL_DECL main( int argc, char* argv[] )
+extern "C"
+int BOOST_TEST_CALL_DECL main( int argc, const char** argv )
 {
     using namespace boost::minimal_test;
 

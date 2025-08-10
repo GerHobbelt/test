@@ -41,7 +41,7 @@ namespace std { using ::getenv; using ::strerror; }
 namespace {
 
 struct cpp_main_caller {
-    cpp_main_caller( int (*cpp_main_func)( int argc, char* argv[] ), int argc, char** argv )
+    cpp_main_caller( int (*cpp_main_func)( int argc, const char** argv ), int argc, const char** argv )
     : m_cpp_main_func( cpp_main_func )
     , m_argc( argc )
     , m_argv( argv ) {}
@@ -50,9 +50,9 @@ struct cpp_main_caller {
 
 private:
     // Data members
-    int     (*m_cpp_main_func)( int argc, char* argv[] );
+    int     (*m_cpp_main_func)( int argc, const char** argv );
     int     m_argc;
-    char**  m_argv;
+    const char**  m_argv;
 };
 
 } // local namespace
@@ -64,7 +64,7 @@ private:
 namespace boost {
 
 int BOOST_TEST_DECL
-prg_exec_monitor_main( int (*cpp_main)( int argc, char* argv[] ), int argc, char* argv[] )
+prg_exec_monitor_main( int (*cpp_main)( int argc, const char** argv ), int argc, const char** argv )
 {
     int result = 0;
 
@@ -119,10 +119,10 @@ prg_exec_monitor_main( int (*cpp_main)( int argc, char* argv[] ), int argc, char
 // **************        main function for tests using lib     ************** //
 // ************************************************************************** //
 
-int cpp_main( int argc, char* argv[] );  // prototype for user's cpp_main()
+int cpp_main( int argc, const char** argv );  // prototype for user's cpp_main()
 
-int BOOST_TEST_CALL_DECL
-main( int argc, char* argv[] )
+extern "C"
+int main( int argc, const char** argv )
 {
     return ::boost::prg_exec_monitor_main( &cpp_main, argc, argv );
 }
