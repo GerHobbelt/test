@@ -131,6 +131,9 @@ namespace {
 
 #if defined(BOOST_WIN32_BASED_DEBUG) // *********************** WIN32
 
+#pragma warning(push)
+#pragma warning(disable : 4191) // warning C4191: 'reinterpret_cast': unsafe conversion from 'FARPROC' to 'BOOL (__cdecl *)(void)'
+
 template<typename T>
 inline void
 dyn_symbol( T& res, char const* module_name, char const* symbol_name )
@@ -142,6 +145,8 @@ dyn_symbol( T& res, char const* module_name, char const* symbol_name )
 
     res = reinterpret_cast<T>( ::GetProcAddress( m, symbol_name ) );
 }
+
+#pragma warning(pop)
 
 //____________________________________________________________________________//
 
